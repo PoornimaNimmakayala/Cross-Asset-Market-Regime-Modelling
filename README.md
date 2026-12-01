@@ -22,3 +22,32 @@ Metrics, regime summary, transition matrix, and two charts in `results/`.
 
 ## Limitations
 ETF selection, thresholds and split are research design choices, not validated optimal settings. Forward targets overlap and are serially dependent; metrics are descriptive, with no independent prospective validation or uncertainty intervals. Volatility states are not necessarily economic regimes. Data availability and provider adjustments can change. No trading profitability claim. Real-data execution pending at packaging; no empirical results are asserted.
+
+## Empirical Results
+
+The model was evaluated on 1,739 out-of-sample
+observations, with a market stress event rate of 17.02%.
+
+| Model | ROC-AUC | Average Precision |
+|---|---:|---:|
+| Hidden Markov Model | 0.6067 | 0.2322 |
+| Rolling Volatility | 0.6113 | 0.2303 |
+| Cross-Asset Dispersion | 0.6149 | 0.2388 |
+
+## Key Findings
+
+- The three-state Hidden Markov Model successfully converged during training.
+- Cross-asset dispersion achieved the highest out-of-sample ROC-AUC and average precision.
+- The HMM did not outperform simpler statistical baselines on ROC-AUC.
+- The findings highlight the importance of benchmark selection and out-of-sample validation when evaluating complex financial models.
+
+## Limitations and Future Research
+
+- Predictive discrimination remains modest.
+- Results depend on asset selection, feature construction and the definition of market stress.
+- Future research could explore alternative regime specifications, walk-forward estimation and macroeconomic indicators.
+
+## Research Status
+
+Reconstructed and empirically evaluated in December 2026.
+The results reflect the current implementation rather than the unrecovered original experiment.
